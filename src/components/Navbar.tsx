@@ -8,9 +8,8 @@ const navLinks = [
   { label: "West Point", path: "/west-point" },
   { label: "Vietnam", path: "/vietnam" },
   { label: "America", path: "/america" },
-  { label: "Public Service", path: "/public-service" },
-  { label: "Family", path: "/family" },
-  { label: "FAQ", path: "/faq" },
+  { label: "Book Platforms", path: "/book-platforms" },
+  { label: "Contact", path: "/contact" },
 ];
 
 const Navbar = () => {
@@ -33,7 +32,6 @@ const Navbar = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16 md:h-20">
-        {/* Logo */}
         <Link to="/" className="flex items-center gap-3 shrink-0">
           <img
             src={authorPortrait}
@@ -50,7 +48,6 @@ const Navbar = () => {
           </div>
         </Link>
 
-        {/* Desktop Nav */}
         <div className="hidden lg:flex items-center gap-6 xl:gap-8">
           {navLinks.map((link) => (
             <Link
@@ -67,7 +64,6 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Mobile Toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           className="lg:hidden text-gold"
@@ -77,7 +73,6 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile Dropdown */}
       <div
         className={`lg:hidden bg-navy-deep border-t border-gold/20 overflow-hidden transition-all duration-500 ${
           mobileOpen ? "max-h-96 py-4" : "max-h-0"
