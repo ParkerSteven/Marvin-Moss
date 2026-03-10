@@ -36,9 +36,8 @@ const Footer = () => (
               { label: "West Point", path: "/west-point" },
               { label: "Vietnam", path: "/vietnam" },
               { label: "America", path: "/america" },
-              { label: "Public Service", path: "/public-service" },
-              { label: "Family", path: "/family" },
-              { label: "FAQ", path: "/faq" },
+              { label: "Book Platforms", path: "/book-platforms" },
+              { label: "Contact", path: "/contact" },
             ].map((link) => (
               <Link
                 key={link.path}
@@ -68,7 +67,6 @@ const Footer = () => (
       </div>
     </div>
 
-    {/* Bottom Bar */}
     <div className="border-t border-gold/20 py-4 text-center">
       <p className="font-body text-xs text-stone/40">
         © 2025 Marvin F. Moss. All Rights Reserved.

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Layout from "@/components/Layout";
 import GoldRule from "@/components/GoldRule";
 import ScrollReveal from "@/components/ScrollReveal";
+import heroLandscape from "@/assets/hero-landscape.jpg";
 import bookCover from "@/assets/book-cover.jpg";
 import authorPortrait from "@/assets/author-portrait.jpg";
 import iconMilitary from "@/assets/icon-military.png";
@@ -17,8 +18,8 @@ const chapters = [
   { icon: iconMilitary, title: "THE CHALLENGE", sub: "West Point", path: "/west-point", text: "Where a boy became a soldier and a soldier began to think. The crucible of honor, discipline, and independent thought that shaped everything." },
   { icon: iconCompass, title: "THE TRUTH ABOUT THE WAR", sub: "Vietnam", path: "/vietnam", text: "He went because duty demanded it. He returned forever changed — carrying truths that would define his understanding of America." },
   { icon: iconCapitol, title: "FROM COLLEGIALITY TO INDIVIDUALISM", sub: "America", path: "/america", text: "Watching a great democracy wrestle with its own identity. The story of a nation moving from shared purpose to fragmentation." },
-  { icon: iconQuill, title: "MY LIFE'S WORK", sub: "Public Service", path: "/public-service", text: "Eighteen years at the side of power, in service of the people. From the Senate halls to the communities that needed him most." },
-  { icon: iconHeart, title: "THE WHOLE TRUTH", sub: "Family", path: "/family", text: "The most personal truth of an extraordinary life. Identity, courage, acceptance, and the love that sustained it all." },
+  { icon: iconQuill, title: "MY LIFE'S WORK", sub: "Public Service", text: "Eighteen years at the side of power, in service of the people. From the Senate halls to the communities that needed him most." },
+  { icon: iconHeart, title: "THE WHOLE TRUTH", sub: "Family", text: "The most personal truth of an extraordinary life. Identity, courage, acceptance, and the love that sustained it all." },
 ];
 
 const timelineEvents = [
@@ -70,7 +71,7 @@ const Index = () => {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${bookCover})` }}
+          style={{ backgroundImage: `url(${heroLandscape})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/70 to-navy-deep/30" />
         <div className="relative z-10 text-center px-6 max-w-3xl mx-auto pt-20">
@@ -101,7 +102,7 @@ const Index = () => {
               <Link to="/about" className="btn-gold-outline">
                 Explore His Story
               </Link>
-              <Link to="/faq" className="btn-gold-solid">
+              <Link to="/book-platforms" className="btn-gold-solid">
                 Get the Book
               </Link>
             </div>
@@ -159,15 +160,19 @@ const Index = () => {
           </ScrollReveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6">
             {chapters.map((ch, i) => (
-              <ScrollReveal key={ch.path} delay={i * 0.15}>
+              <ScrollReveal key={ch.sub} delay={i * 0.15}>
                 <div className="chapter-card h-full flex flex-col">
                   <img src={ch.icon} alt={ch.sub} className="w-14 h-14 mb-4 object-contain" />
                   <h3 className="font-heading text-xs text-stone tracking-[0.06em] mb-1">{ch.title}</h3>
                   <p className="font-subtitle text-sm text-gold italic mb-3">{ch.sub}</p>
                   <p className="font-body text-sm text-stone/60 flex-1 mb-4">{ch.text}</p>
-                  <Link to={ch.path} className="font-heading text-xs text-gold tracking-[0.08em] hover:text-gold-muted transition-colors">
-                    Read More →
-                  </Link>
+                  {ch.path ? (
+                    <Link to={ch.path} className="font-heading text-xs text-gold tracking-[0.08em] hover:text-gold-muted transition-colors">
+                      Read More →
+                    </Link>
+                  ) : (
+                    <span className="font-heading text-xs text-gold/40 tracking-[0.08em]">Coming Soon</span>
+                  )}
                 </div>
               </ScrollReveal>
             ))}
@@ -235,7 +240,81 @@ const Index = () => {
         </div>
       </div>
 
-      {/* FAQ TEASER */}
+      {/* PUBLIC SERVICE SECTION */}
+      <section className="section-dark py-20 md:py-28 px-6">
+        <div className="max-w-4xl mx-auto">
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <p className="label-gold text-sm mb-3">CHAPTER FOUR</p>
+              <h2 className="heading-stone mb-4">My Life's Work — Public Service</h2>
+              <p className="font-subtitle text-lg text-gold italic">
+                Eighteen years at the side of power, in service of the people.
+              </p>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delay={0.2}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <p className="font-body text-stone/70 leading-relaxed mb-4">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                </p>
+                <p className="font-body text-stone/70 leading-relaxed">
+                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.
+                </p>
+              </div>
+              <div className="border border-gold/30 p-6">
+                <h3 className="font-heading text-xs text-stone tracking-[0.06em] mb-4">KEY THEMES</h3>
+                <div className="flex flex-wrap gap-3">
+                  {["Legislation", "Senate", "Democratic Values", "Legacy"].map((theme) => (
+                    <span key={theme} className="font-body text-sm text-gold border border-gold/30 px-3 py-1">
+                      {theme}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* FAMILY SECTION */}
+      <div className="parchment-inset">
+        <div className="max-w-4xl mx-auto">
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <p className="label-gold text-sm mb-3">CHAPTER FIVE</p>
+              <h2 className="heading-navy mb-4">The Whole Truth — Family</h2>
+              <p className="font-subtitle text-lg text-gold-muted italic">
+                The most personal truth of an extraordinary life.
+              </p>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delay={0.2}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <p className="font-body text-lg text-navy-deep/80 leading-relaxed mb-4">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                </p>
+                <p className="font-body text-lg text-navy-deep/80 leading-relaxed">
+                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                </p>
+              </div>
+              <div className="border border-gold/30 p-6">
+                <h3 className="font-heading text-xs text-navy-deep tracking-[0.06em] mb-4">KEY THEMES</h3>
+                <div className="flex flex-wrap gap-3">
+                  {["Identity", "Courage", "Acceptance", "Love"].map((theme) => (
+                    <span key={theme} className="font-body text-sm text-gold-muted border border-gold/30 px-3 py-1">
+                      {theme}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </div>
+
+      {/* FAQ SECTION */}
       <section className="section-dark py-20 md:py-28 px-6">
         <div className="max-w-2xl mx-auto">
           <ScrollReveal>
@@ -246,13 +325,6 @@ const Index = () => {
             {faqItems.map((item, i) => (
               <FaqItem key={i} q={item.q} a={item.a} />
             ))}
-          </ScrollReveal>
-          <ScrollReveal delay={0.4}>
-            <div className="text-center mt-8">
-              <Link to="/faq" className="font-heading text-sm text-gold tracking-[0.08em] hover:text-gold-muted transition-colors">
-                See All FAQs →
-              </Link>
-            </div>
           </ScrollReveal>
         </div>
       </section>

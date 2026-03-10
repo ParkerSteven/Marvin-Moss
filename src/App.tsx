@@ -8,9 +8,8 @@ import About from "./pages/About";
 import WestPoint from "./pages/WestPoint";
 import Vietnam from "./pages/Vietnam";
 import America from "./pages/America";
-import PublicService from "./pages/PublicService";
-import Family from "./pages/Family";
-import Faq from "./pages/Faq";
+import BookPlatforms from "./pages/BookPlatforms";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -27,9 +26,8 @@ const App = () => (
           <Route path="/west-point" element={<WestPoint />} />
           <Route path="/vietnam" element={<Vietnam />} />
           <Route path="/america" element={<America />} />
-          <Route path="/public-service" element={<PublicService />} />
-          <Route path="/family" element={<Family />} />
-          <Route path="/faq" element={<Faq />} />
+          <Route path="/book-platforms" element={<BookPlatforms />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
