@@ -15,7 +15,7 @@ const Footer = () => (
             />
             <div>
               <div className="font-heading text-sm text-gold tracking-[0.08em] font-bold">
-                MARVIN MOSS
+                MARVIN F. MOSS
               </div>
               <div className="font-subtitle text-xs text-gold-muted italic">
                 A Life Well Lived
@@ -29,22 +29,23 @@ const Footer = () => (
 
         {/* Col 2 - Quick Links */}
         <div className="text-center md:text-left">
-          <div className="label-gold mb-4 text-xs">Quick Links</div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="label-gold mb-4 text-xs tracking-[0.2em] uppercase">Quick Links</div>
+          <div className="grid grid-cols-1 gap-2">
             {[
-              { label: "About", path: "/about" },
-              { label: "West Point", path: "/west-point" },
-              { label: "Vietnam", path: "/vietnam" },
-              { label: "America", path: "/america" },
-              { label: "Book Platforms", path: "/book-platforms" },
+              { label: "Author", path: "/author" },
+              { label: "About the Book", path: "/about-book" },
+              { label: "Book Overview", path: "/book-platforms" },
               { label: "Contact", path: "/contact" },
-            ].map((link) => (
+              { label: "BUY NOW", path: "/book-platforms", highlight: true },
+            ].map((link, idx) => (
               <Link
-                key={link.path}
+                key={idx}
                 to={link.path}
-                className="font-body text-sm text-stone/60 hover:text-gold transition-colors duration-300"
+                className={`font-body text-sm transition-colors duration-300 flex items-center justify-center md:justify-start gap-2 ${
+                  link.highlight ? "text-gold font-bold tracking-widest mt-2" : "text-stone/60 hover:text-gold"
+                }`}
               >
-                {link.label}
+                <span className="text-[10px] text-gold/40">•</span> {link.label}
               </Link>
             ))}
           </div>
@@ -52,23 +53,21 @@ const Footer = () => (
 
         {/* Col 3 - Contact */}
         <div className="text-center md:text-left">
-          <div className="label-gold mb-4 text-xs">Contact</div>
-          <div className="font-body text-sm text-stone/60 space-y-1">
-            <p>
-              Email:{" "}
-              <a href="mailto:mmoss8@centurylink.net" className="hover:text-gold transition-colors">
-                mmoss8@centurylink.net
-              </a>
+          <div className="label-gold mb-4 text-xs tracking-[0.2em] uppercase">Contact</div>
+          <div className="font-body text-sm text-stone/60 space-y-4">
+            <p className="leading-relaxed">
+              For inquiries regarding the book, author details, or availability, please refer to official publishing platforms.
             </p>
-            <p>Phone: 434-906-6168</p>
-            <p className="mt-3 italic text-stone/40">Publisher information forthcoming.</p>
+            <p className="italic text-gold/50 text-xs tracking-wider">
+              Publisher information forthcoming.
+            </p>
           </div>
         </div>
       </div>
     </div>
 
-    <div className="border-t border-gold/20 py-4 text-center">
-      <p className="font-body text-xs text-stone/40">
+    <div className="border-t border-gold/20 py-6 text-center">
+      <p className="font-body text-xs text-stone/40 tracking-widest uppercase">
         © 2025 Marvin F. Moss. All Rights Reserved.
       </p>
     </div>

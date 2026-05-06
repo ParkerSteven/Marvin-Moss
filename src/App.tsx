@@ -4,10 +4,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index";
-import About from "./pages/About";
-import WestPoint from "./pages/WestPoint";
-import Vietnam from "./pages/Vietnam";
-import America from "./pages/America";
+import Author from "./pages/Author";
+import AboutBook from "./pages/AboutBook";
 import BookPlatforms from "./pages/BookPlatforms";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
@@ -22,10 +20,8 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/west-point" element={<WestPoint />} />
-          <Route path="/vietnam" element={<Vietnam />} />
-          <Route path="/america" element={<America />} />
+          <Route path="/author" element={<Author />} />
+          <Route path="/about-book" element={<AboutBook />} />
           <Route path="/book-platforms" element={<BookPlatforms />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

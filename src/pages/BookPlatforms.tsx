@@ -7,33 +7,23 @@ import bookCover from "@/assets/book-cover.jpg";
 
 const platforms = [
   {
-    name: "Amazon",
-    description: "Available in hardcover, paperback, and Kindle editions.",
+    name: "AMAZON",
+    description: "Find Witness to the American Century on Amazon.",
     url: "#",
   },
   {
-    name: "Barnes & Noble",
-    description: "Order online or find it at your local store.",
+    name: "BARNES & NOBLE",
+    description: "Check availability through Barnes & Noble online or in-store.",
     url: "#",
   },
   {
-    name: "Books-A-Million",
-    description: "Available for order and in-store pickup.",
+    name: "APPLE BOOKS",
+    description: "Look for digital availability on Apple Books.",
     url: "#",
   },
   {
-    name: "IndieBound",
-    description: "Support your local independent bookstore.",
-    url: "#",
-  },
-  {
-    name: "Apple Books",
-    description: "Read on your iPhone, iPad, or Mac.",
-    url: "#",
-  },
-  {
-    name: "Google Play Books",
-    description: "Available as an eBook on Google's platform.",
+    name: "GOOGLE PLAY BOOKS",
+    description: "Check for ebook availability on Google Play Books.",
     url: "#",
   },
 ];
@@ -42,71 +32,53 @@ const BookPlatforms = () => (
   <Layout>
     <PageBanner
       title="Get the Book"
-      subtitle="Where to find Witness to the American Century."
+      subtitle="Find Witness to the American Century by Marvin F. Moss."
     />
-
-    {/* Book + Info */}
-    <div className="parchment-inset">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <ScrollReveal>
-          <div className="flex justify-center">
-            <div className="relative" style={{ perspective: "1000px" }}>
-              <img
-                src={bookCover}
-                alt="Witness to the American Century book cover"
-                className="w-64 md:w-80 shadow-2xl"
-                style={{ transform: "rotateY(-8deg) rotateX(2deg)" }}
-              />
-            </div>
-          </div>
-        </ScrollReveal>
-        <ScrollReveal delay={0.2}>
-          <p className="label-gold text-sm mb-3">Now Available</p>
-          <h2 className="heading-navy mb-6">
-            Witness to the American Century
-          </h2>
-          <p className="font-subtitle text-lg text-gold-muted italic mb-2">
-            A Look Back — "An Unexpected Life Well Lived"
-          </p>
-          <p className="font-body text-navy-deep/70 mb-2">
-            By Marvin F. Moss
-          </p>
-          <GoldRule className="my-6" />
-          <p className="font-body text-lg text-navy-deep/80 leading-relaxed mb-6">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-          </p>
-          <div className="font-body text-sm text-navy-deep/60 space-y-1">
-            <p><strong>ISBN:</strong> 000-0-000000-00-0</p>
-            <p><strong>Publisher:</strong> Publisher information forthcoming</p>
-            <p><strong>Pages:</strong> TBD</p>
-          </div>
-        </ScrollReveal>
-      </div>
+    <div className="bg-navy-deep py-12 flex justify-center border-b border-gold/10">
+      <ScrollReveal>
+        <button 
+          onClick={() => document.getElementById('platforms')?.scrollIntoView({ behavior: 'smooth' })}
+          className="btn-gold-solid px-16 py-4 tracking-[0.3em] text-xs uppercase shadow-2xl hover:scale-105 transition-transform"
+        >
+          BUY NOW
+        </button>
+      </ScrollReveal>
     </div>
 
-    {/* Platform Links */}
-    <section className="section-dark py-16 md:py-24 px-6">
-      <div className="max-w-4xl mx-auto">
+    {/* Platform Links - Section 3 */}
+    <section id="platforms" className="section-dark py-24 md:py-32 px-6 bg-navy-deep">
+      <div className="max-w-5xl mx-auto">
         <ScrollReveal>
-          <p className="label-gold text-sm text-center mb-3">PURCHASE</p>
-          <h2 className="heading-stone text-center mb-12">Available On These Platforms</h2>
+          <div className="text-center mb-16">
+            <p className="label-gold text-sm tracking-[0.3em] font-heading uppercase mb-4">Availability</p>
+            <h2 className="heading-stone text-4xl md:text-5xl font-heading tracking-wider">Purchase Platforms</h2>
+            <GoldRule className="mx-auto mt-8 w-32" />
+          </div>
         </ScrollReveal>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {platforms.map((platform, i) => (
             <ScrollReveal key={platform.name} delay={i * 0.1}>
               <a
                 href={platform.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="chapter-card flex flex-col items-center text-center h-full hover:border-gold/60 transition-colors duration-300"
+                className="group relative h-full flex flex-col p-8 bg-stone/5 border border-gold/10 hover:border-gold/30 transition-all duration-500 rounded-sm overflow-hidden"
               >
-                <ExternalLink className="text-gold mb-4" size={24} />
-                <h3 className="font-heading text-sm text-stone tracking-[0.06em] mb-2">
+                <div className="absolute top-0 right-0 p-4 transform translate-x-4 -translate-y-4 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-500">
+                  <ExternalLink className="text-gold/40 group-hover:text-gold" size={18} />
+                </div>
+                
+                <h3 className="font-heading text-lg text-gold tracking-widest mb-4 border-b border-gold/10 pb-2">
                   {platform.name}
                 </h3>
-                <p className="font-body text-sm text-stone/60">
+                <p className="font-body text-sm text-stone/60 leading-relaxed group-hover:text-stone/80 transition-colors">
                   {platform.description}
                 </p>
+                
+                <div className="mt-auto pt-6 flex items-center text-[10px] text-gold tracking-[0.2em] font-heading opacity-100 group-hover:opacity-100 transition-opacity">
+                  GO TO PLATFORM →
+                </div>
               </a>
             </ScrollReveal>
           ))}

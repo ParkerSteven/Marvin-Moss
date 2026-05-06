@@ -9,10 +9,10 @@ interface ChapterPageProps {
   subtitle: string;
   introLabel: string;
   introHeading: string;
-  themes: string[];
+  // themes were used previously for the Key Themes section; that section has been removed
 }
 
-const ChapterPage = ({ title, subtitle, introLabel, introHeading, themes }: ChapterPageProps) => (
+const ChapterPage = ({ title, subtitle, introLabel, introHeading }: ChapterPageProps) => (
   <Layout>
     <PageBanner title={title} subtitle={subtitle} />
 
@@ -65,22 +65,9 @@ const ChapterPage = ({ title, subtitle, introLabel, introHeading, themes }: Chap
       </div>
     </div>
 
-    {/* Key Themes */}
+    {/* Removed Key Themes section; keep only the back link */}
     <section className="section-dark py-16 md:py-20 px-6">
       <div className="max-w-2xl mx-auto">
-        <ScrollReveal>
-          <div className="border border-gold/30 p-8 md:p-12">
-            <p className="font-heading text-sm text-gold tracking-[0.08em] mb-6">KEY THEMES IN THIS CHAPTER</p>
-            <GoldRule wide className="mb-6" />
-            <div className="flex flex-wrap gap-3">
-              {themes.map((theme) => (
-                <span key={theme} className="font-subtitle text-base text-stone/80 italic">
-                  {theme} ·
-                </span>
-              ))}
-            </div>
-          </div>
-        </ScrollReveal>
         <ScrollReveal>
           <div className="text-center mt-12">
             <Link to="/" className="btn-gold-outline">← Back to Home</Link>
